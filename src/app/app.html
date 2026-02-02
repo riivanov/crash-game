@@ -1,19 +1,16 @@
 <label *ngIf="svcSignalr.roundUpdate$ | async as round">
-  {{ round.roundId }}
-  <br />
   Multiplier: {{ round.gameState.multiplier }}
   <br />
-  <label>Round State: {{ round.gameState.multiplier === null? `Betting` : `Multiplier updating`}}</label>
+  <label
+    >Round State:
+    {{ round.gameState.multiplier === null ? `Betting` : `Multiplier updating` }}</label
+  >
   <br />
-  <label *ngIf="svcSignalr.creditResult$ | async as credit">
-    Balance: {{ credit.balance }}
-  </label>
+  <label *ngIf="svcSignalr.creditResult$ | async as credit"> Balance: {{ credit.balance }} </label>
   <br />
-@if(round.gameState.multiplier === null) {
-  <button
-  [disabled]="round.gameState.multiplier !== null" 
-  (click)="onPlaceBet()" >Place Bet</button>
-} @else {
-
-  <button (click)="onCashout()" > Cashout</button>
-}</label> 
+  @if (round.gameState.multiplier === null) {
+    <button (click)="onPlaceBet()">Place Bet</button>
+  } @else {
+    <button [disabled]="hasClickedCashout" (click)="onCashout()">Cashout</button>
+  }
+</label>

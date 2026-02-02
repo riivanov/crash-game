@@ -18,7 +18,7 @@ export class HttpService {
       gameRoundId,
       amount: 1, // number; // (set 1.00)
       isFreeBet: false, // boolean; // (set to false)
-      sequence: 0, // number; // (set to 0)
+      sequence: 1, // number; // (set to 0)
       betIndex: 0, //  number; // (set to 0)
       autoCashoutMultiplier: undefined, // number | undefined; // (set to undefined)
     };

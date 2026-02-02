@@ -11,7 +11,8 @@ import { SignalrService } from './signalr';
 })
 export class App {
   private roundId: number | undefined = 0;
-  protected isPlacingBet = true;
+  protected hasClickedCashout = false;
+
   constructor(
     protected svcSignalr: SignalrService,
     protected svcHttp: HttpService,
@@ -26,11 +27,11 @@ export class App {
 
   onPlaceBet() {
     this.svcHttp.placeBet(this.roundId!);
-    this.isPlacingBet = false;
+    this.hasClickedCashout = false;
   }
 
   onCashout() {
     this.svcHttp.cashOut(this.svcHttp.betReferenceId);
-    this.isPlacingBet = true;
+    this.hasClickedCashout = true;
   }
 }
