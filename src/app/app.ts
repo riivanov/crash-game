@@ -1,19 +1,36 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { HttpService } from './http';
 import { SignalrService } from './signalr';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('crash-game');
-
-  constructor(private svcSignalr: SignalrService){}
+  private roundId: number | undefined = 0;
+  protected isPlacingBet = true;
+  constructor(
+    protected svcSignalr: SignalrService,
+    protected svcHttp: HttpService,
+  ) {}
 
   ngOnInit() {
     this.svcSignalr.connect();
+    this.svcSignalr.roundUpdate$.subscribe((data) => {
+      this.roundId = data?.roundId;
+    });
+  }
+
+  onPlaceBet() {
+    this.svcHttp.placeBet(this.roundId!);
+    this.isPlacingBet = false;
+  }
+
+  onCashout() {
+    this.svcHttp.cashOut(this.svcHttp.betReferenceId);
+    this.isPlacingBet = true;
   }
 }

@@ -1,6 +1,7 @@
 export interface IActiveRoundState {
   roundReferenceId: string;
   roundId: number;
+  payouts: [],
   gameState: IGameState;
 }
 export interface IGameState {
